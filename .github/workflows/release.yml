@@ -1,0 +1,29 @@
+# A Go module needs no registry: the v<version> tag is the release. The ampost repo's mirror
+# (scripts/mirror-public-repos.sh) pushes it when Version in version.go changes; this workflow adds a
+# GitHub Release for the tag and asks the Go module proxy to fetch it, so pkg.go.dev lists it.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  github-release:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes --verify-tag
+
+  go-proxy:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TAG: ${{ github.ref_name }}
+        run: curl -fsS "https://proxy.golang.org/github.com/ampost-io/ampost-go/@v/$TAG.info"

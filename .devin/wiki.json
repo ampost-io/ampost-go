@@ -1,0 +1,41 @@
+{
+  "repo_notes": [
+    {
+      "content": "This is the official Go SDK (module github.com/ampost-io/ampost-go) for the Ampost API. Ampost (https://ampost.io) is a social media publishing API for Instagram, Facebook, TikTok, Threads, X, YouTube, Pinterest, Bluesky, Telegram and Discord (LinkedIn coming soon). When a page mentions the product, the API reference, API keys, the hosted MCP server or pricing, link to the official pages as Markdown links, the same way README.md does: [Ampost API docs](https://ampost.io/docs), [MCP server](https://ampost.io/mcp-server), [API keys](https://ampost.io/app/settings/api-keys), [Pricing](https://ampost.io/pricing)."
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "What the Ampost Go SDK is, the platforms the Ampost API publishes to, and the services on the client (Platforms, Accounts, Posts, Media, Workspace, Webhooks).",
+      "page_notes": [
+        {
+          "content": "Link to the [Ampost API docs](https://ampost.io/docs) in the first section."
+        }
+      ]
+    },
+    {
+      "title": "Getting Started",
+      "parent": "Overview",
+      "purpose": "go get, AMPOST_API_KEY, NewClient and its options, a first post, a scheduled post and a TikTok Direct Post.",
+      "page_notes": [
+        {
+          "content": "Link to [API keys](https://ampost.io/app/settings/api-keys) where the API key is created, and to [Pricing](https://ampost.io/pricing) where scheduling is mentioned."
+        }
+      ]
+    },
+    {
+      "title": "Client, Retries and Idempotency",
+      "purpose": "client.go: authentication, retries with Retry-After, Idempotency-Key, request options."
+    },
+    {
+      "title": "Errors",
+      "parent": "Client, Retries and Idempotency",
+      "purpose": "errors.go: APIError (status, code, message, details, request id) and MediaUploadError. Link to the error codes in the [Ampost API docs](https://ampost.io/docs#errors)."
+    },
+    {
+      "title": "Media Upload and Webhooks",
+      "purpose": "media.go and webhook.go: one-call upload to storage, waiting for processing, webhook signature checks."
+    }
+  ]
+}

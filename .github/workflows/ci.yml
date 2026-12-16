@@ -1,0 +1,28 @@
+# CI for this repo once it lives at github.com/ampost-io/ampost-go. While the code is in the Ampost
+# app repo (public-repos/ampost-go), the tests run there before each mirror.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Go ${{ matrix.go }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        go: ["1.22", "stable"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || (gofmt -l . && echo "::error::Run gofmt -w ." && exit 1)
+      - run: go vet ./...
+      - run: go test -race ./...
