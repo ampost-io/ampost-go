@@ -192,6 +192,7 @@ func TestTypesMatchSchemas(t *testing.T) {
 		"UploadedMedia":            UploadedMedia{},
 		"Workspace":                Workspace{},
 		"WorkspaceMember":          WorkspaceMember{},
+		"QuotaAllowance":           QuotaAllowance{},
 		"Webhook":                  Webhook{},
 		"WebhookList":              WebhookList{},
 		"CreateWebhookRequest":     CreateWebhookRequest{},

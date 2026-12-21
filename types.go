@@ -336,6 +336,9 @@ type CreatedPost struct {
 	Post
 	// XUnits is what the post costs of the X quota, per platform set, when it goes to X.
 	XUnits []map[string]any `json:"xUnits,omitempty"`
+	// ScheduledPosts is the scheduled-post count after it, when it is scheduled on a plan with a
+	// limit (Free 5 per 30 days).
+	ScheduledPosts *QuotaAllowance `json:"scheduledPosts,omitempty"`
 }
 
 // PostList is a page of posts.
@@ -371,6 +374,9 @@ type PostValidation struct {
 	Warnings     []ValidationIssue      `json:"warnings"`
 	ScheduledFor *time.Time             `json:"scheduledFor"`
 	Targets      []PostValidationTarget `json:"targets"`
+	// ScheduledPosts is the scheduled-post count before it, when it schedules on a plan with a limit
+	// (Free 5 per 30 days).
+	ScheduledPosts *QuotaAllowance `json:"scheduledPosts,omitempty"`
 }
 
 // PostValidationTarget is the validation result for one platform (and account).
@@ -478,6 +484,19 @@ type Workspace struct {
 	Access   WorkspaceAccess   `json:"access"`
 	Members  []WorkspaceMember `json:"members"`
 	XUnits   map[string]any    `json:"xUnits"`
+	// Posts is the posts per 30 days (Free 15), counted when published or scheduled; nil: no limit.
+	Posts *QuotaAllowance `json:"posts"`
+	// ScheduledPosts is the scheduled posts per 30 days (Free 5), counted when first scheduled or
+	// queued; nil: no limit.
+	ScheduledPosts *QuotaAllowance `json:"scheduledPosts"`
+}
+
+// QuotaAllowance is a 30-day allowance of the workspace's plan: Used of Limit, Left until ResetsAt.
+type QuotaAllowance struct {
+	Used     int       `json:"used"`
+	Limit    int       `json:"limit"`
+	Left     int       `json:"left"`
+	ResetsAt time.Time `json:"resetsAt"`
 }
 
 // WorkspaceAccess is what the API key may do: its scopes, and the platform sets it is limited to
