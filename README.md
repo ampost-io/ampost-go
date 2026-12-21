@@ -219,7 +219,7 @@ Events and their `data` are in [webhooks](https://ampost.io/docs?ref=github#webh
 | `Accounts.List`, `Get`, `Disconnect` | `GET /api/accounts`, `GET`/`DELETE /api/accounts/{id}` |
 | `Accounts.Connect`, `ConnectStatus` | `POST /api/accounts/connect`, `GET /api/accounts/connect/{id}` |
 | `Posts.Create`, `List`, `Validate` | `POST`/`GET /api/posts`, `POST /api/posts/validate` |
-| `Posts.Get`, `Update`, `Delete` | `GET`/`PATCH`/`DELETE /api/posts/{id}` |
+| `Posts.Get`, `Update`, `Discard` (`Delete` is its deprecated alias) | `GET`/`PATCH`/`DELETE /api/posts/{id}` |
 | `Posts.Publish`, `Retry`, `Unpublish` | `POST /api/posts/{id}/publish`, `/retry`, `/unpublish` |
 | `Media.UploadDirect`, `UploadCreate`, `UploadStatus` | `POST /api/media/uploads/direct`, `POST /api/media/uploads`, `GET /api/media/uploads/{id}` |
 | `Workspace.Get` | `GET /api/workspaces/current` |

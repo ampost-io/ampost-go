@@ -145,11 +145,19 @@ func (s *PostsService) Unpublish(ctx context.Context, postID string, accountIDs 
 	return out, s.client.do(ctx, op, out, opts)
 }
 
-// Delete discards a post that has not been published, including a scheduled one (a published post is
-// taken down with Unpublish). DELETE /api/posts/{postId}.
-func (s *PostsService) Delete(ctx context.Context, postID string, opts ...RequestOption) (*Post, error) {
+// Discard discards a post that has not been published, including a scheduled one; the post stays
+// readable with status "discarded" (a published post is taken down with Unpublish).
+// DELETE /api/posts/{postId} (operation posts_discard).
+func (s *PostsService) Discard(ctx context.Context, postID string, opts ...RequestOption) (*Post, error) {
 	out := new(Post)
 	return out, s.client.do(ctx, operation{method: http.MethodDelete, path: postPath(postID, "")}, out, opts)
+}
+
+// Delete sends the same request as Discard.
+//
+// Deprecated: use Discard. The operation posts_delete was renamed to posts_discard.
+func (s *PostsService) Delete(ctx context.Context, postID string, opts ...RequestOption) (*Post, error) {
+	return s.Discard(ctx, postID, opts...)
 }
 
 // WorkspaceService reads the workspace.

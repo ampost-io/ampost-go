@@ -80,7 +80,7 @@ func TestEveryMethodCallsAnAPIOperation(t *testing.T) {
 		"Posts.Update":        func() error { _, err := c.Posts.Update(ctx, "id1", nil); return err },
 		"Posts.Retry":         func() error { _, err := c.Posts.Retry(ctx, "id1", nil); return err },
 		"Posts.Unpublish":     func() error { _, err := c.Posts.Unpublish(ctx, "id1", nil); return err },
-		"Posts.Delete":        func() error { _, err := c.Posts.Delete(ctx, "id1"); return err },
+		"Posts.Discard":       func() error { _, err := c.Posts.Discard(ctx, "id1"); return err },
 		"Media.UploadCreate":  func() error { _, err := c.Media.UploadCreate(ctx, nil); return err },
 		"Media.UploadDirect":  func() error { _, err := c.Media.UploadDirect(ctx, nil); return err },
 		"Media.UploadStatus":  func() error { _, err := c.Media.UploadStatus(ctx, "id1"); return err },
@@ -134,6 +134,24 @@ func TestEveryMethodCallsAnAPIOperation(t *testing.T) {
 		if sent := req.Header.Get("Idempotency-Key") != ""; sent != match.idempotent {
 			t.Errorf("%s (%s): sends Idempotency-Key %v, the API takes one: %v", name, match.id, sent, match.idempotent)
 		}
+	}
+}
+
+// Deprecated methods kept after an operation rename send the same request as their replacement.
+func TestDeprecatedPostsDeleteSendsTheDiscardRequest(t *testing.T) {
+	f := newFakeAPI(t)
+	c := f.client()
+	ctx := context.Background()
+	if _, err := c.Posts.Discard(ctx, "id1"); err != nil {
+		t.Fatal(err)
+	}
+	discard := f.last()
+	if _, err := c.Posts.Delete(ctx, "id1"); err != nil {
+		t.Fatal(err)
+	}
+	del := f.last()
+	if discard.Method != del.Method || discard.Path != del.Path || del.Method != "DELETE" || del.Path != "/api/posts/id1" {
+		t.Errorf("Delete sends %s %s, Discard sends %s %s", del.Method, del.Path, discard.Method, discard.Path)
 	}
 }
 
