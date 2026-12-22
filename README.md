@@ -52,9 +52,9 @@ func main() {
 }
 ```
 
-Platforms use the API's names: `instagram`, `facebook`, `tiktok`, `threads`, `twitter` (X),
-`youtube`, `pinterest`, `bluesky`, `telegram`, `discord`. `client.Platforms.List` returns each one's
-limits and options.
+Platforms use the API's names: `instagram`, `facebook`, `linkedin`, `tiktok`, `threads`,
+`twitter` (X), `youtube`, `pinterest`, `bluesky`, `telegram`, `discord`. `client.Platforms.List`
+returns each one's limits and options.
 
 ## Schedule a post
 
