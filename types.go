@@ -339,6 +339,8 @@ type CreatedPost struct {
 	// ScheduledPosts is the scheduled-post count after it, when it is scheduled on a plan with a
 	// limit (Free 5 per 30 days).
 	ScheduledPosts *QuotaAllowance `json:"scheduledPosts,omitempty"`
+	// Warnings is what will fail at publish time unless fixed before, for scheduled or queued posts.
+	Warnings []ValidationIssue `json:"warnings,omitempty"`
 }
 
 // PostList is a page of posts.

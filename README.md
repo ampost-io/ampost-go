@@ -3,8 +3,8 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/ampost-io/ampost-go.svg)](https://pkg.go.dev/github.com/ampost-io/ampost-go)
 
 The official Go client for the [Ampost API](https://ampost.io/docs?ref=github): publish, schedule
-and track posts on Instagram, Facebook, TikTok, Threads, X, YouTube, Pinterest, Bluesky, Telegram and
-Discord with one call. LinkedIn is coming soon.
+and track posts on Instagram, Facebook, LinkedIn, TikTok, Threads, X, YouTube, Pinterest, Bluesky, Telegram and
+Discord with one call.
 
 - Typed requests and responses for posts, accounts, platforms, media, webhooks and the workspace
 - Retries on 429 and 5xx with `Retry-After`, automatic `Idempotency-Key`s, a structured `APIError`

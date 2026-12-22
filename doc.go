@@ -1,6 +1,6 @@
 // Package ampost is the official Go client for the Ampost API (https://ampost.io), the social media
-// publishing API: publish, schedule and track posts on Instagram, Facebook, TikTok, Threads, X,
-// YouTube, Pinterest, Bluesky, Telegram and Discord with one call. LinkedIn is coming soon.
+// publishing API: publish, schedule and track posts on Instagram, Facebook, LinkedIn, TikTok, Threads, X,
+// YouTube, Pinterest, Bluesky, Telegram and Discord with one call.
 //
 // It has no dependencies outside the standard library (net/http, encoding/json, context).
 //

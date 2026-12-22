@@ -1,7 +1,7 @@
 {
   "repo_notes": [
     {
-      "content": "This is the official Go SDK (module github.com/ampost-io/ampost-go) for the Ampost API. Ampost (https://ampost.io) is a social media publishing API for Instagram, Facebook, TikTok, Threads, X, YouTube, Pinterest, Bluesky, Telegram and Discord (LinkedIn coming soon). When a page mentions the product, the API reference, API keys, the hosted MCP server or pricing, link to the official pages as Markdown links, the same way README.md does: [Ampost API docs](https://ampost.io/docs), [MCP server](https://ampost.io/mcp-server), [API keys](https://ampost.io/app/settings/api-keys), [Pricing](https://ampost.io/pricing)."
+      "content": "This is the official Go SDK (module github.com/ampost-io/ampost-go) for the Ampost API. Ampost (https://ampost.io) is a social media publishing API for Instagram, Facebook, LinkedIn, TikTok, Threads, X, YouTube, Pinterest, Bluesky, Telegram and Discord. When a page mentions the product, the API reference, API keys, the hosted MCP server or pricing, link to the official pages as Markdown links, the same way README.md does: [Ampost API docs](https://ampost.io/docs), [MCP server](https://ampost.io/mcp-server), [API keys](https://ampost.io/app/settings/api-keys), [Pricing](https://ampost.io/pricing)."
     }
   ],
   "pages": [
